@@ -1,0 +1,10 @@
+{
+    "targets": {
+        "my-elm-app": {
+            "inputs": [
+                "src/Main.elm"
+            ],
+            "output": "build/main.js"
+        }
+    }
+}

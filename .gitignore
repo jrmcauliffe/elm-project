@@ -1,0 +1,8 @@
+# elm-package generated files
+elm-stuff
+/build
+/node_modules
+# elm-repl generated files
+repl-temp-*
+.idea
+TODO.txt
