@@ -67,6 +67,9 @@ jobs:
 
   deploy:
     needs: [test]
+    # Skip until this project has its deploy settings (see README "CI / deploy").
+    # Must be a repository variable: environment variables aren't visible here.
+    if: vars.S3_BUCKET != ''
     runs-on: ubuntu-latest
     environment: prod
 

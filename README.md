@@ -58,12 +58,12 @@ npx elm-format --yes src tests        # fix
 `.github/workflows/default.yml` runs on pushes to `main` and on manual dispatch:
 
 1. **test** – installs tools and runs `elm-test-rs`; results go to the job summary.
-2. **deploy** – runs after `test` passes, in the `prod` environment: builds with `elm make --optimize`, uploads `index.html` and `build/main.js` to S3, and invalidates the CloudFront cache.
+2. **deploy** – runs after `test` passes, in the `prod` environment: builds with `elm make --optimize`, uploads `index.html` and `build/main.js` to S3, and invalidates the CloudFront cache. Skipped (the run still passes) while the `S3_BUCKET` repository variable is unset, so the template itself deploys nothing.
 
 Deploy prerequisites in the GitHub repository:
 
 - An environment named `prod`.
-- Variables:
+- Repository variables (Settings → Secrets and variables → Actions → Variables; not `prod` environment variables, because the deploy job's `if` is evaluated before the environment applies):
   - `AWS_ACCOUNT_ID`
   - `AWS_REGION`
   - `S3_BUCKET` – bucket name, without `s3://`
